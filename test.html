@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Test Compra ArtStitch</title>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+  <h1>Probador de compra</h1>
+  <p>Este botón manda una compra falsa al backend, para probar que Brevo envía los mails.</p>
+
+  <button 
+    onclick="enviarCompra()" 
+    style="padding: 10px 20px; background:#c77a63; color:white; border:none; border-radius:6px; cursor:pointer; font-size:16px;">
+    Enviar compra de prueba
+  </button>
+
+  <script>
+    function enviarCompra() {
+      fetch("http://localhost:3000/api/compra", {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          clienteEmail: "clienteprueba@gmail.com",
+          total: 18000,
+          items: [
+            { id: "gorro-crudo", qty: 1, price: 9000 }
+          ]
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        console.log(data);
+        alert("Respuesta del servidor: " + JSON.stringify(data));
+      })
+      .catch(err => console.error(err));
+    }
+  </script>
+
+</body>
+</html>
